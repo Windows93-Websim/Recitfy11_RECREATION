@@ -88,7 +88,7 @@ userBox.Children.Add(avatar);userBox.Children.Add(uName);userBox.Children.Add(uS
 int step=0,instTick=0,secLeft=4;
 var instTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(550)};
 var restTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(1)};
-Action runBootFinish=()=>{win.WindowStyle=WindowStyle.None;win.WindowState=WindowState.Maximized;mainView.Visibility=Visibility.Collapsed;bootScreen.Visibility=Visibility.Visible;bootLogo.Visibility=Visibility.Collapsed;bootTxt.Text="Restarting";int bt=0;var btm=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(950)};btm.Tick+=(bs,be)=>{bt++;if(bt==1){bootLogo.Visibility=Visibility.Visible;bootTxt.Text="";}else if(bt==2){bootScreen.Visibility=Visibility.Collapsed;welcomeScreen.Visibility=Visibility.Visible;}else if(bt>=4){btm.Stop();win.Close();}};btm.Start();};
+Action runBootFinish=()=>{win.WindowStyle=WindowStyle.None;win.WindowState=WindowState.Maximized;mainView.Visibility=Visibility.Collapsed;bootScreen.Visibility=Visibility.Visible;bootLogo.Visibility=Visibility.Collapsed;bootTxt.Text="Restarting";int bt=0;var btm=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(950)};btm.Tick+=(bs,be)=>{bt++;if(bt>=1){btm.Stop();}};btm.Start();};
 Action<int> goPage=(p)=>{step=p;for(int i=0;i<6;i++)pages[i].Visibility=(i==p)?Visibility.Visible:Visibility.Collapsed;bExit.Visibility=(p==0)?Visibility.Visible:Visibility.Collapsed;bBack.Visibility=(p>=1&&p<=3)?Visibility.Visible:Visibility.Collapsed;bNext.Visibility=(p==0||p==3)?Visibility.Visible:Visibility.Collapsed;bRestartNow.Visibility=(p==5)?Visibility.Visible:Visibility.Collapsed;statusCircle.Visibility=(p>=1)?Visibility.Visible:Visibility.Collapsed;if(p==1||p==2){statusCircle.Background=B(46,160,67);statusGlyph.Text="\uE896";}else if(p==3){statusCircle.Background=B(75,85,175);statusGlyph.Text="\uE70F";}else if(p==4||p==5){statusCircle.Background=B(64,175,140);statusGlyph.Text="\uE823";}if(p==4){instTick=0;instTimer.Start();}if(p==5){secLeft=4;restTxt.Text="Restarting in 4 seconds";restTimer.Start();}};
 string[] phases={"Extracting files...","Patching system resources ("+stagedFiles[0]+")...","Applying Rectify11 themes & icons...","Copying files...","Installing Programs...","Finalizing system configuration..."};
 instTimer.Tick+=(s,e)=>{if(instTick<phases.Length){instStepTxt.Text=phases[instTick];instTick++;}else{instTimer.Stop();goPage(5);}};
@@ -98,4 +98,4 @@ bBack.Click+=(s,e)=>{if(step>0)goPage(step-1);};
 bPatchSys.Click+=(s,e)=>goPage(2);bPatchIso.Click+=(s,e)=>goPage(2);
 bPatchRes.Click+=(s,e)=>goPage(3);bPatchNone.Click+=(s,e)=>goPage(3);
 bRestartNow.Click+=(s,e)=>{restTimer.Stop();runBootFinish();};
-win.Content=root;app.Run(win);}}
+win.KeyDown+=(ks,ke)=>{if(ke.Key==System.Windows.Input.Key.Escape)win.Close();};win.Content=root;app.Run(win);}}
