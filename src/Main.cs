@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Linq;using System.Collections.Generic;using System.Runtime.InteropServices;using System.Windows;using System.Windows.Controls;using System.Windows.Controls.Primitives;using System.Windows.Interop;using System.Windows.Media;using System.Windows.Media.Animation;using System.Windows.Media.Imaging;using System.Windows.Shapes;using System.Windows.Threading;using Microsoft.Win32;
+﻿using System;using System.IO;using System.Linq;using System.Collections.Generic;using System.Runtime.InteropServices;using System.Windows;using System.Windows.Controls;using System.Windows.Controls.Primitives;using System.Windows.Interop;using System.Windows.Media;using System.Windows.Media.Animation;using System.Windows.Media.Imaging;using System.Windows.Media.Effects;using System.Windows.Shapes;using System.Windows.Threading;using Microsoft.Win32;
 public static class Program{
 [DllImport("kernel32.dll")]static extern IntPtr LoadLibraryEx(string p,IntPtr h,uint f);
 [DllImport("user32.dll")]static extern IntPtr LoadBitmap(IntPtr h,IntPtr id);
@@ -20,7 +20,7 @@ if(File.Exists(icoApp))win.Icon=new BitmapImage(new Uri(icoApp));
 win.PreviewKeyDown+=(ks,ke)=>{if(ke.Key==System.Windows.Input.Key.Escape)win.Close();};
 var outerHost=new Grid{Background=B(10,13,20)};
 string wpFile=System.IO.Path.Combine(dir,"Rectify11Installer","Rectify11","wallpapers","img19.png");if(!File.Exists(wpFile))wpFile=System.IO.Path.Combine(dir,"Rectify11Installer","Rectify11","wallpapers","img0.png");
-if(File.Exists(wpFile)){var wbi=new BitmapImage();wbi.BeginInit();wbi.UriSource=new Uri(wpFile,UriKind.Absolute);wbi.CacheOption=BitmapCacheOption.OnLoad;wbi.EndInit();wbi.Freeze();outerHost.Children.Add(new Image{Source=wbi,Stretch=Stretch.UniformToFill,Opacity=0.88});}
+if(File.Exists(wpFile)){var wbi=new BitmapImage();wbi.BeginInit();wbi.UriSource=new Uri(wpFile,UriKind.Absolute);wbi.CacheOption=BitmapCacheOption.OnLoad;wbi.EndInit();wbi.Freeze();var wpImg=new Image{Source=wbi,Stretch=Stretch.UniformToFill,Opacity=0.82,Margin=new Thickness(-40),Effect=new BlurEffect{Radius=46,KernelType=KernelType.Gaussian}};outerHost.Children.Add(wpImg);outerHost.Children.Add(new Border{Background=B(8,12,20,90)});}
 var centerCol=new StackPanel{HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
 var mainView=new DockPanel{Margin=new Thickness(32,26,32,24)};
 var botBar=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(0,14,0,0)};DockPanel.SetDock(botBar,Dock.Bottom);
