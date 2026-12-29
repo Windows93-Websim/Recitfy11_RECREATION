@@ -36,7 +36,7 @@ var pages=new StackPanel[10];for(int i=0;i<10;i++)pages[i]=new StackPanel{Visibi
 pages[0].Children.Add(new TextBlock{Text="Welcome",FontSize=26,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,10)});
 pages[0].Children.Add(new TextBlock{Text="Welcome to Rectify11 Installation Wizard. It is recommended to save all your work and close all the apps.",FontSize=13,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,12)});
 pages[0].Children.Add(new TextBlock{Text="Please read notes and credits before proceeding, click Next to proceed, Exit to cancel the installation.",FontSize=13,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,12)});
-pages[0].Children.Add(new TextBlock{Text="Warning: This is a beta build of Rectify11, do NOT use it on your main PC. Install this app in your own risk, it can change important system files.",FontSize=12.5,Foreground=B(236,64,78),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,14)});
+pages[0].Children.Add(new TextBlock{Text="Warning: This is a beta build of Rectify11, do NOT use it on your main PC. Install this app in your own risk, it can change important system files. Install this app in your own risk, it can change important system files.",FontSize=12.5,Foreground=B(236,64,78),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,14)});
 var bCredits=new Button{Content="Credits",Width=105,Height=32,HorizontalAlignment=HorizontalAlignment.Left,Foreground=fg,Template=BtnT(cardBg,cardHv,bd)};
 bCredits.Click+=(s,e)=>MessageBox.Show("Rectify11 V4 Recreation","Credits");
 pages[0].Children.Add(bCredits);
