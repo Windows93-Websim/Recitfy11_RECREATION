@@ -1,4 +1,4 @@
-<duixml>
+﻿<duixml>
 	<HWNDHost resid="Main" layout="filllayout()" background="rgb(0,0,0)" layoutpos="client">
 		<Element background="argb(0,0,0,0)" layout="flowlayout(0,2,2,0)" layoutpos="client">
 			<Element class="appbackgroundInner" layout="filllayout()" animation="size|log|fast">
@@ -320,19 +320,19 @@
 				<richtext contentalign="wrapleft|endellipsis" padding="rect(8rp,0,8rp,0)" constrainlayout="narrow"/>
 			</if>
 			<if class="PTImage">
-				<Element direction="ltr" background="resbmp(3,7,-1,0,0,1,1,library(PageRes.dll))"/>
+				<Element direction="ltr" background="resbmp(2,7,-1,0,0,1,1,library(PageRes.dll))"/>
 			</if>
 			<if class="ISOImage">
-				<Element direction="ltr" background="resbmp(5,7,-1,0,0,1,1,library(PageRes.dll))"/>
+				<Element direction="ltr" background="resbmp(3,7,-1,0,0,1,1,library(PageRes.dll))"/>
 			</if>
 			<if class="ITImage">
-				<Element direction="ltr" background="resbmp(9,7,-1,0,0,1,1,library(PageRes.dll))"/>
+				<Element direction="ltr" background="resbmp(4,7,-1,0,0,1,1,library(PageRes.dll))"/>
 			</if>
 			<if class="CMPImage">
-				<Element direction="ltr" background="resbmp(6,7,-1,0,0,1,1,library(PageRes.dll))"/>
+				<Element direction="ltr" background="resbmp(5,7,-1,0,0,1,1,library(PageRes.dll))"/>
 			</if>
 			<if class="IPImage">
-				<Element direction="ltr" background="resbmp(11,7,-1,0,0,1,1,library(PageRes.dll))"/>
+				<Element direction="ltr" background="resbmp(6,7,-1,0,0,1,1,library(PageRes.dll))"/>
 			</if>
 		</style>
 	</stylesheets>
