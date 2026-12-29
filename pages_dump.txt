@@ -1,0 +1,229 @@
+﻿=== PAGE 1 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator1)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(65rp,10rp,55rp,0)" layoutpos="left">
+				<Element width="250rp" direction="ltr" height="250rp" background="resbmp(1,7,-1,0,0,1,1,library(PageRes.dll))"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Welcome"/>
+				<Richtext class="instructiontext" layoutpos="top"
+				content="Welcome to Rectify11 Installation Wizard. It is recommended to save all your work and close all the apps."/>
+				<Richtext class="instructiontext" layoutpos="top"
+				content="Please read notes and credits before proceeding, click Next to proceed, Exit to cancel the installation."/>
+				<Richtext class="instructiontext" foreground="rgb(236,64,78)" layoutpos="top"
+				content="Warning: This is a beta build of Rectify11, do NOT use it on your main PC."/>
+				<Element layout="borderlayout()" layoutpos="top">
+					<Element layout="flowlayout()" padding="rect(10rp,15rp,0,0)"  layoutpos="left">
+						<TouchButton class="NormalButton" id="atom(credits)" height="35rp" width="140rp" content="Credits"/>
+					</Element>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 2 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator2)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(75rp,10rp,45rp,0)" layoutpos="left">
+				<Element class="PTImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Select Patching Mode"/>
+				<Richtext class="instructiontext" layoutpos="top" content="You can either patch your system, or patch a Windows 11 ISO file for a more complete experience."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<TouchButton id="atom(PatchSystem)" class="CommandLink" layout="borderlayout()" margin="rect(0,0,0,5rp)">
+						<Richtext class="CommandLinkIcon" layoutpos="left" content="resstr(105)"/>
+						<Richtext class="CommandLinkArrow" layoutpos="right"/>
+						<RichText class="CommandLinkHeader" layoutpos="top" content="Patch your system"/>
+						<RichText class="CommandLinkInstruction" layoutpos="top" content="Proceed to install Rectify11 on your PC"/>
+					</TouchButton>
+					<TouchButton id="atom(PatchISO)" class="CommandLink" visible="false" layout="borderlayout()" margin="rect(0,0,0,5rp)">
+						<Richtext class="CommandLinkIcon" layoutpos="left" content="resstr(106)"/>
+						<Richtext class="CommandLinkArrow" layoutpos="right"/>
+						<RichText class="CommandLinkHeader" layoutpos="top" content="Patch an ISO file"/>
+						<RichText class="CommandLinkInstruction" layoutpos="top" content="Install Rectify11 on a Windows 11 ISO file"/>
+					</TouchButton>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 3 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator3)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="ISOImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Select Disc Image"/>
+				<Richtext class="instructiontext" layoutpos="top" content="Specify the path to your Windows 11 ISO file."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<Richtext id="atom(isopath)" class="instructiontext" content="No file selected."/>
+					<TouchButton id="atom(browsebtn)" width="133rp" class="NormalButton" margin="rect(0,15rp,0,0)" content="Browse..."/>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 4 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator4)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="ITImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Select Installation Type"/>
+				<Richtext class="instructiontext" layoutpos="top" content="Express, Full, and Custom installations are available, results will vary accordingly."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<TouchButton id="atom(Full)" class="CommandLink" layout="borderlayout()" margin="rect(0,0,0,5rp)">
+						<Richtext class="CommandLinkIcon" layoutpos="left" content="resstr(110)"/>
+						<Richtext class="CommandLinkArrow" layoutpos="right"/>
+						<RichText class="CommandLinkHeader" layoutpos="top" content="Patch resources"/>
+						<RichText class="CommandLinkInstruction" layoutpos="top" content="Modify resources such as icons, bitmaps, and layouts"/>
+					</TouchButton>
+					<TouchButton id="atom(None)" class="CommandLink" layout="borderlayout()" margin="rect(0,0,0,5rp)">
+						<Richtext class="CommandLinkIcon" layoutpos="left" content="resstr(111)"/>
+						<Richtext class="CommandLinkArrow" layoutpos="right"/>
+						<RichText class="CommandLinkHeader" layoutpos="top" content="None"/>
+						<RichText class="CommandLinkInstruction" layoutpos="top" content="No resource is patched"/>
+					</TouchButton>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 5 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator5)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="CMPImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Select Components to install"/>
+				<Richtext class="instructiontext" layoutpos="top" content="You can select what Rectify11 components should be installed on your PC."/>
+				<Element id="atom(CmpContainer)" layout="verticalflowlayout(0,2,0,0)" padding="rect(10rp,15rp,0,0)" layoutpos="left">
+					<TouchCheckBox id="atom(chk1)" checkedstate="checked" content="Themes"/>
+					<TouchCheckBox id="atom(chk2)" checkedstate="checked" content="Accent Colorizer"/>
+					<TouchCheckBox id="atom(chk3)" checkedstate="checked" content="Enhanced Winver and shutdown dialog"/>
+					<TouchCheckBox id="atom(chk4)" checkedstate="checked" content="Enhanced Explorer layout"/>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 6 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator6)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="IPImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Installing Rectify11"/>
+				<Richtext class="instructiontext" layoutpos="top" content="That's all the information we need for now. It is advised to save all your work and close all the apps while Rectify11 is being installed on your PC."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<Element layout="borderlayout()">
+						<Richtext id="atom(WaitAnimation)" layoutpos="left" contentalign="middlecenter" font="14pt;normal;None;Segoe UI Semilight" height="30rp" width="30rp"/>
+						<Richtext id="atom(R11Progress)" layoutpos="left" contentalign="middlecenter" padding="rect(5rp,0,0,0)" content="0%"/>
+					</Element>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 7 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator7)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="IPImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Restarting..."/>
+				<Richtext class="instructiontext" layoutpos="top" content="A restart is required in order for changes to take place. Save all your work, your PC will restart automatically."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<Element layout="borderlayout()">
+						<Richtext id="atom(RestartWaitAnimation)" layoutpos="left" contentalign="middlecenter" font="14pt;normal;None;Segoe UI Semilight" height="30rp" width="30rp"/>
+						<Richtext id="atom(RestartCountdown)" layoutpos="left" contentalign="middlecenter" padding="rect(5rp,0,0,0)" content="Restarting in: 30 seconds"/>
+					</Element>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 8 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator1)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="CMPImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Select Components to Remove"/>
+				<Richtext class="instructiontext" layoutpos="top" content="You can select what Rectify11 components should be removed from your PC."/>
+				<Element id="atom(CmpContainer)" layout="verticalflowlayout(0,2,0,0)" padding="rect(10rp,15rp,0,0)" layoutpos="left">
+					<TouchCheckBox id="atom(chk11)" checkedstate="checked" content="Themes"/>
+					<TouchCheckBox id="atom(chk12)" checkedstate="checked" content="Accent Colorizer"/>
+					<TouchCheckBox id="atom(chk13)" checkedstate="checked" content="Enhanced Winver and Shutdown dialog"/>
+					<TouchCheckBox id="atom(chk14)" checkedstate="checked" content="Enhanced Explorer layout"/>
+					<TouchCheckBox id="atom(chk15)" checkedstate="checked" content="Icon and layout patches"/>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 9 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator2)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="IPImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Uninstalling Rectify11"/>
+				<Richtext class="instructiontext" layoutpos="top" content="That's all the information we need for now. It is advised to save all your work and close all the apps while Rectify11 is being removed from your PC."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<Element layout="borderlayout()">
+						<Richtext id="atom(WaitAnimation)" layoutpos="left" contentalign="middlecenter" font="14pt;normal;None;Segoe UI Semilight" height="30rp" width="30rp"/>
+						<Richtext id="atom(R11Progress)" layoutpos="left" contentalign="middlecenter" padding="rect(5rp,0,0,0)" content="0%"/>
+					</Element>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
+=== PAGE 10 ===
+<duixml>
+	<Element resid="PageMain" layoutpos="client" layout="borderlayout()" background="argb(0,0,0,0)">
+		<Element id="atom(animator3)" class="animator" layoutpos="left"/>
+		<Element layout="borderlayout()" class="page" padding="rect(-50rp,0,0,0)" layoutpos="left">
+			<Element layout="flowlayout(0,2,2,0)" padding="rect(60rp,10rp,60rp,0)" layoutpos="left">
+				<Element class="IPImage" width="250rp" height="250rp"/>
+			</Element>
+			<Element layout="borderlayout()" layoutpos="left">
+				<Richtext class="headertext" layoutpos="top" content="Restarting..."/>
+				<Richtext class="instructiontext" layoutpos="top" content="A restart is required in order for changes to take place. Save all your work, your PC will restart automatically."/>
+				<Element layout="verticalflowlayout()" padding="rect(3rp,15rp,0,0)" layoutpos="top">
+					<Element layout="borderlayout()">
+						<Richtext id="atom(RestartWaitAnimation)" layoutpos="left" contentalign="middlecenter" font="14pt;normal;None;Segoe UI Semilight" height="30rp" width="30rp"/>
+						<Richtext id="atom(RestartCountdown)" layoutpos="left" contentalign="middlecenter" padding="rect(5rp,0,0,0)" content="Restarting in: 30 seconds"/>
+					</Element>
+				</Element>
+			</Element>
+		</Element>
+	</Element>
+</duixml>
