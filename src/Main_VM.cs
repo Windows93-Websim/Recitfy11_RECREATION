@@ -22,11 +22,10 @@ static Canvas Spinner(double sz,Brush acc,Brush trkB){
     var sw=System.Diagnostics.Stopwatch.StartNew();
     CompositionTarget.Rendering+=(s,e)=>{
         if(c.Visibility!=Visibility.Visible)return;
-        double t=(sw.Elapsed.TotalSeconds%1.6)/1.6;
-        double baseRot=t*360.0;
+        double t=(sw.Elapsed.TotalSeconds%1.8)/1.8;
         double wave=0.5-0.5*Math.Cos(t*2.0*Math.PI);
-        double span=20.0+230.0*wave;
-        double head=baseRot+230.0*(0.5-0.5*Math.Cos(t*Math.PI));
+        double span=20.0+240.0*wave;
+        double head=t*720.0+110.0*(0.5-0.5*Math.Cos(t*2.0*Math.PI));
         double a1=(head-span-90.0)*Math.PI/180.0;
         double a2=(head-90.0)*Math.PI/180.0;
         pf.StartPoint=new Point(cx+r*Math.Cos(a1),cy+r*Math.Sin(a1));
