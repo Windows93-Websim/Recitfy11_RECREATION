@@ -32,7 +32,7 @@ var bodyGrid=new Grid();
 var pageImg=new Image{Width=225,Height=225,HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Center,Source=GetResBmp(pageDll,1)};RenderOptions.SetBitmapScalingMode(pageImg,BitmapScalingMode.HighQuality);
 bodyGrid.Children.Add(pageImg);
 var rightCol=new StackPanel{Margin=new Thickness(245,8,8,0),VerticalAlignment=VerticalAlignment.Center};bodyGrid.Children.Add(rightCol);
-var pages=new List<StackPanel>();for(int i=0;i<7;i++)pages.Add(new StackPanel{Visibility=i==0?Visibility.Visible:Visibility.Collapsed});
+var pages=new StackPanel[10];for(int i=0;i<10;i++)pages[i]=new StackPanel{Visibility=i==0?Visibility.Visible:Visibility.Collapsed};
 pages[0].Children.Add(new TextBlock{Text="Welcome",FontSize=26,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,10)});
 pages[0].Children.Add(new TextBlock{Text="Welcome to Rectify11 Installation Wizard. It is recommended to save all your work and close all the apps.",FontSize=13,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,12)});
 pages[0].Children.Add(new TextBlock{Text="Please read notes and credits before proceeding, click Next to proceed, Exit to cancel the installation.",FontSize=13,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,12)});
