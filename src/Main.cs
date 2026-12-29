@@ -63,10 +63,7 @@ pages[5].Children.Add(new TextBlock{Text="Installing Rectify11",FontSize=25,Font
 pages[5].Children.Add(new TextBlock{Text="That's all the information we need for now. It is advised to save all your work and close all the apps while Rectify11 is being installed on your PC.",FontSize=12.5,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,18)});
 var instRow=new StackPanel{Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center};instRow.Children.Add(Spinner(20,acc,bd));
 var instPctTxt=new TextBlock{Text="0%",FontSize=14,Foreground=fg,Margin=new Thickness(10,0,0,0),VerticalAlignment=VerticalAlignment.Center};instRow.Children.Add(instPctTxt);pages[5].Children.Add(instRow);
-pages[6].Children.Add(new TextBlock{Text="Restarting...",FontSize=25,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,10)});
-pages[6].Children.Add(new TextBlock{Text="A restart is required in order for changes to take place. Save all your work, your PC will restart automatically.",FontSize=12.5,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,16)});
 var restRow=new StackPanel{Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center};restRow.Children.Add(Spinner(20,acc,bd));
-var restTxt=new TextBlock{Text="Restarting in: 30 seconds",FontSize=13.5,Foreground=fg,Margin=new Thickness(10,0,0,0),VerticalAlignment=VerticalAlignment.Center};restRow.Children.Add(restTxt);pages[6].Children.Add(restRow);
 foreach(var pg in pages)rightCol.Children.Add(pg);
 mainView.Children.Add(bodyGrid);
 var cardFrame=new Border{Width=700,Height=460,Background=bg,BorderBrush=bd,BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(8),Child=mainView};
