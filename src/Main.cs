@@ -19,8 +19,7 @@ var win=new Window{Title="Rectify11 Installer",WindowStyle=WindowStyle.None,Wind
 if(File.Exists(icoApp))win.Icon=new BitmapImage(new Uri(icoApp));
 win.PreviewKeyDown+=(ks,ke)=>{if(ke.Key==System.Windows.Input.Key.Escape)win.Close();};
 var outerHost=new Grid{Background=B(10,13,20)};
-string wpFile=System.IO.Path.Combine(dir,"Rectify11Installer","Rectify11Installer","Rectify11","wallpapers","img19.png");if(!File.Exists(wpFile))wpFile=System.IO.Path.Combine(dir,"Rectify11Installer","Rectify11","wallpapers","img0.png");
-if(File.Exists(wpFile)){var wbi=new BitmapImage();wbi.BeginInit();wbi.UriSource=new Uri(wpFile,UriKind.Absolute);wbi.CacheOption=BitmapCacheOption.OnLoad;wbi.EndInit();wbi.Freeze();var wpImg=new Image{Source=wbi,Stretch=Stretch.UniformToFill,Opacity=0.82,Margin=new Thickness(-60),Effect=new BlurEffect{Radius=85,KernelType=KernelType.Gaussian}};outerHost.Children.Add(wpImg);outerHost.Children.Add(new Border{Background=B(8,12,20,90)});}
+string wpFile=Directory.GetFiles(dir,"img19.png",SearchOption.AllDirectories).FirstOrDefault()??Directory.GetFiles(dir,"img0.png",SearchOption.AllDirectories).FirstOrDefault();if(wpFile!=null){var wbi=new BitmapImage();wbi.BeginInit();wbi.UriSource=new Uri(wpFile,UriKind.Absolute);wbi.CacheOption=BitmapCacheOption.OnLoad;wbi.EndInit();wbi.Freeze();var wpImg=new Image{Source=wbi,Stretch=Stretch.UniformToFill,Margin=new Thickness(-70),Effect=new BlurEffect{Radius=90,KernelType=KernelType.Gaussian}};outerHost.Children.Add(wpImg);outerHost.Children.Add(new Border{Background=B(8,12,20,105)});}
 var centerCol=new StackPanel{HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
 var mainView=new DockPanel{Margin=new Thickness(32,26,32,24)};
 var botBar=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(0,14,0,0)};DockPanel.SetDock(botBar,Dock.Bottom);
