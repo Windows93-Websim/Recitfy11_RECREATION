@@ -11,25 +11,30 @@ static ControlTemplate CheckT(Brush acc,Brush bd){var t=new ControlTemplate(type
 static Border OptRow(string glyph,string title,string desc,Brush fg,Brush sub,Brush acc){var d=new DockPanel();var arr=new TextBlock{Text="\uE76C",FontFamily=new FontFamily("Segoe Fluent Icons"),FontSize=12,Foreground=sub,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(10,0,0,0)};DockPanel.SetDock(arr,Dock.Right);d.Children.Add(arr);var ic=new TextBlock{Text=glyph,FontFamily=new FontFamily("Segoe Fluent Icons"),FontSize=17,Foreground=acc,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,12,0)};DockPanel.SetDock(ic,Dock.Left);d.Children.Add(ic);var tx=new StackPanel{VerticalAlignment=VerticalAlignment.Center};tx.Children.Add(new TextBlock{Text=title,FontSize=13.5,FontWeight=FontWeights.SemiBold,Foreground=fg});tx.Children.Add(new TextBlock{Text=desc,FontSize=11.5,Foreground=sub,Margin=new Thickness(0,2,0,0)});d.Children.Add(tx);return new Border{Child=d};}
 static Canvas Spinner(double sz,Brush acc,Brush trkB){
     var c=new Canvas{Width=sz,Height=sz};
-    double st=2.2,d=sz-st,cx=sz/2.0,cy=sz/2.0,circ=Math.PI*d;
-    var trk=new Ellipse{Width=d,Height=d,Stroke=B(255,255,255,28),StrokeThickness=st};
+    double st=2.2,r=(sz-st)/2.0,cx=sz/2.0,cy=sz/2.0;
+    var trk=new Ellipse{Width=sz-st,Height=sz-st,Stroke=B(255,255,255,28),StrokeThickness=st};
     Canvas.SetLeft(trk,st/2.0);Canvas.SetTop(trk,st/2.0);c.Children.Add(trk);
-    var rot=new RotateTransform(0,cx,cy);
-    var arc=new Ellipse{Width=d,Height=d,Stroke=acc,StrokeThickness=st,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round,StrokeDashArray=new DoubleCollection(new[]{0.0,circ/st}),RenderTransform=rot};
-    Canvas.SetLeft(arc,st/2.0);Canvas.SetTop(arc,st/2.0);c.Children.Add(arc);
-    var da=new DoubleAnimationUsingKeyFrames{Duration=TimeSpan.FromSeconds(2.0),RepeatBehavior=RepeatBehavior.Forever};
-    da.KeyFrames.Add(new EasingDoubleKeyFrame(0.0,KeyTime.FromPercent(0.0)){EasingFunction=new CubicEase{EasingMode=EasingMode.EaseInOut}});
-    da.KeyFrames.Add(new EasingDoubleKeyFrame((circ*0.72)/st,KeyTime.FromPercent(0.5)){EasingFunction=new CubicEase{EasingMode=EasingMode.EaseInOut}});
-    da.KeyFrames.Add(new EasingDoubleKeyFrame(0.0,KeyTime.FromPercent(1.0)){EasingFunction=new CubicEase{EasingMode=EasingMode.EaseInOut}});
-    var off=new DoubleAnimationUsingKeyFrames{Duration=TimeSpan.FromSeconds(2.0),RepeatBehavior=RepeatBehavior.Forever};
-    off.KeyFrames.Add(new LinearDoubleKeyFrame(0.0,KeyTime.FromPercent(0.0)));
-    off.KeyFrames.Add(new LinearDoubleKeyFrame(-(circ*0.25)/st,KeyTime.FromPercent(0.5)));
-    off.KeyFrames.Add(new LinearDoubleKeyFrame(-(circ*1.0)/st,KeyTime.FromPercent(1.0)));
-    var sb=new Storyboard();
-    Storyboard.SetTarget(da,arc);Storyboard.SetTargetProperty(da,new PropertyPath("StrokeDashArray[0]"));
-    Storyboard.SetTarget(off,arc);Storyboard.SetTargetProperty(off,new PropertyPath(Shape.StrokeDashOffsetProperty));
-    sb.Children.Add(da);sb.Children.Add(off);sb.Begin();
-    rot.BeginAnimation(RotateTransform.AngleProperty,new DoubleAnimation(-90,270,TimeSpan.FromSeconds(2.0)){RepeatBehavior=RepeatBehavior.Forever});
+    var pf=new PathFigure{StartPoint=new Point(cx,cy-r)};
+    var seg=new ArcSegment(new Point(cx+r,cy),new Size(r,r),0,false,SweepDirection.Clockwise,true);
+    pf.Segments.Add(seg);
+    var pg=new PathGeometry();pg.Figures.Add(pf);
+    var arc=new System.Windows.Shapes.Path{Data=pg,Stroke=acc,StrokeThickness=st,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round};
+    c.Children.Add(arc);
+    var sw=System.Diagnostics.Stopwatch.StartNew();
+    EventHandler onRender=null;
+    onRender=(s,e)=>{
+        if(c.Visibility!=Visibility.Visible)return;
+        double t=(sw.Elapsed.TotalSeconds%1.8)/1.8;
+        double baseRot=t*720.0;
+        double ease=t<0.5?4*t*t*t:1-Math.Pow(-2*t+2,3)/2.0;
+        double span=t<0.5?(12.0+258.0*(ease*2.0)):(12.0+258.0*((1.0-ease)*2.0));
+        double a1=(baseRot-90.0)*Math.PI/180.0;
+        double a2=(baseRot+span-90.0)*Math.PI/180.0;
+        pf.StartPoint=new Point(cx+r*Math.Cos(a1),cy+r*Math.Sin(a1));
+        seg.Point=new Point(cx+r*Math.Cos(a2),cy+r*Math.Sin(a2));
+        seg.IsLargeArc=span>180.0;
+    };
+    CompositionTarget.Rendering+=onRender;
     return c;
 }
 [STAThread]public static void Main(){try{
