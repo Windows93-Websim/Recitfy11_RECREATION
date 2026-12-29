@@ -12,8 +12,7 @@ static Border OptRow(string glyph,string title,string desc,Brush fg,Brush sub,Br
 static Canvas Spinner(double sz,Brush acc,Brush trkB){
     var c=new Canvas{Width=sz,Height=sz};
     double st=2.2,r=(sz-st)/2.0,cx=sz/2.0,cy=sz/2.0;
-    var trk=new Ellipse{Width=sz-st,Height=sz-st,Stroke=B(255,255,255,28),StrokeThickness=st};
-    Canvas.SetLeft(trk,st/2.0);Canvas.SetTop(trk,st/2.0);c.Children.Add(trk);
+    c.Children.Add(new Ellipse{Width=sz,Height=sz,Fill=Brushes.Transparent});
     var pf=new PathFigure{StartPoint=new Point(cx,cy-r)};
     var seg=new ArcSegment(new Point(cx+r,cy),new Size(r,r),0,false,SweepDirection.Clockwise,true);
     pf.Segments.Add(seg);
@@ -21,20 +20,19 @@ static Canvas Spinner(double sz,Brush acc,Brush trkB){
     var arc=new System.Windows.Shapes.Path{Data=pg,Stroke=acc,StrokeThickness=st,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round};
     c.Children.Add(arc);
     var sw=System.Diagnostics.Stopwatch.StartNew();
-    EventHandler onRender=null;
-    onRender=(s,e)=>{
+    CompositionTarget.Rendering+=(s,e)=>{
         if(c.Visibility!=Visibility.Visible)return;
-        double t=(sw.Elapsed.TotalSeconds%1.8)/1.8;
-        double baseRot=t*720.0;
-        double ease=t<0.5?4*t*t*t:1-Math.Pow(-2*t+2,3)/2.0;
-        double span=t<0.5?(12.0+258.0*(ease*2.0)):(12.0+258.0*((1.0-ease)*2.0));
-        double a1=(baseRot-90.0)*Math.PI/180.0;
-        double a2=(baseRot+span-90.0)*Math.PI/180.0;
+        double t=(sw.Elapsed.TotalSeconds%1.6)/1.6;
+        double baseRot=t*360.0;
+        double wave=0.5-0.5*Math.Cos(t*2.0*Math.PI);
+        double span=20.0+230.0*wave;
+        double head=baseRot+230.0*(0.5-0.5*Math.Cos(t*Math.PI));
+        double a1=(head-span-90.0)*Math.PI/180.0;
+        double a2=(head-90.0)*Math.PI/180.0;
         pf.StartPoint=new Point(cx+r*Math.Cos(a1),cy+r*Math.Sin(a1));
         seg.Point=new Point(cx+r*Math.Cos(a2),cy+r*Math.Sin(a2));
         seg.IsLargeArc=span>180.0;
     };
-    CompositionTarget.Rendering+=onRender;
     return c;
 }
 [STAThread]public static void Main(){try{
