@@ -78,9 +78,9 @@ centerCol.Children.Add(cardFrame);progWrap.Children.Add(stepRow);centerCol.Child
 int step=0,pct=0,secLeft=30;bool isoMode=false;
 var instTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(45)};
 var restTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(1)};
-int[] bmpIds=new int[]{1,2,3,4,5,6};
+int[] bmpIds=new int[]{1,3,5,9,6,11};
 Action<int> goPage=(p)=>{step=p;for(int i=0;i<6;i++)pages[i].Visibility=(i==p)?Visibility.Visible:Visibility.Collapsed;bExit.Visibility=(p==0)?Visibility.Visible:Visibility.Collapsed;bBack.Visibility=(p>=1&&p<=4)?Visibility.Visible:Visibility.Collapsed;bNext.Visibility=(p==0||p==2||p==4)?Visibility.Visible:Visibility.Collapsed;bRestart.Visibility=(p==6)?Visibility.Visible:Visibility.Collapsed;var rBmp=GetResBmp(pageDll,bmpIds[p])??GetResBmp(pageDll,1);if(rBmp!=null)pageImg.Source=rBmp;if(p>=5){s1Num.Foreground=sub;s1Txt.Foreground=sub;s2Num.Foreground=fg;s2Txt.Foreground=fg;sLine.Background=acc;railFill.Width=384;}else{s1Num.Foreground=fg;s1Txt.Foreground=fg;s2Num.Foreground=sub;s2Txt.Foreground=sub;sLine.Background=B(255,255,255,50);railFill.Width=192;}if(p==5){pct=0;instPctTxt.Text="0%";instTimer.Start();}};
-instTimer.Tick+=(s,e)=>{if(pct<100){pct+=2;instPctTxt.Text=pct+"%";}else{instTimer.Stop();win.Close();}};
+instTimer.Tick+=(s,e)=>{if(pct<100){pct+=2;instPctTxt.Text=pct+"%";}else{instTimer.Stop();instPctTxt.Text="100% - Installation complete!";bRestart.Content="Finish";bRestart.Visibility=Visibility.Visible;}};
 
 bNext.Click+=(s,e)=>{if(step==0)goPage(1);else if(step==2)goPage(3);else if(step==4)goPage(5);};
 bBack.Click+=(s,e)=>{if(step==3&&!isoMode)goPage(1);else if(step>0)goPage(step-1);};
