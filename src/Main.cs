@@ -42,7 +42,7 @@ var app=new Application{ShutdownMode=ShutdownMode.OnLastWindowClose};
 var win=new Window{Title="Rectify11 Installer",WindowStyle=WindowStyle.None,WindowState=WindowState.Maximized,ResizeMode=ResizeMode.NoResize,Background=B(10,13,20),Foreground=fg,FontFamily=File.Exists(@"C:\Recitfy11_RECREATION\Rectify11Installer\Rectify11Installer\segoe_r11.ttf")?new FontFamily("Segoe UI"):new FontFamily("Segoe UI Variable Text, Segoe UI")};
 win.ShowInTaskbar=true;
 try{
-    var ic=System.Drawing.Icon.ExtractAssociatedIcon(System.Reflection.Assembly.GetExecutingAssembly().Location);
+    var ic=File.Exists(icoApp)?new System.Drawing.Icon(icoApp):System.Drawing.Icon.ExtractAssociatedIcon(System.Reflection.Assembly.GetExecutingAssembly().Location);
     if(ic!=null)win.Icon=System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(ic.Handle,Int32Rect.Empty,BitmapSizeOptions.FromEmptyOptions());
 }catch{if(File.Exists(icoApp))win.Icon=new BitmapImage(new Uri(icoApp));}
 win.PreviewKeyDown+=(ks,ke)=>{if(ke.Key==System.Windows.Input.Key.Escape)win.Close();};
