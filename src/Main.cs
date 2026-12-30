@@ -67,7 +67,22 @@ pages[0].Children.Add(new TextBlock{Text="Please read notes and credits before p
 pages[0].Children.Add(new TextBlock{Text="Warning: This is a beta build of Rectify11, do NOT use it on your main PC.",FontSize=12.5,Foreground=B(236,64,78),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,14)});
 var bCredits=new Button{Content="Credits",Width=105,Height=32,HorizontalAlignment=HorizontalAlignment.Left,Foreground=fg,Template=BtnT(cardBg,cardHv,bd)};
 bCredits.Click+=(s,e)=>MessageBox.Show("Rectify11 V4 Recreation","Credits");
-pages[0].Children.Add(bCredits);
+var p0Btns=new StackPanel{Orientation=Orientation.Horizontal};
+p0Btns.Children.Add(bCredits);
+var bReplaceMode=new Button{Content="Replace Mode",Width=125,Height=32,Margin=new Thickness(8,0,0,0),Foreground=fg,Template=BtnT(cardBg,cardHv,bd)};
+bReplaceMode.Click+=(s,e)=>{
+    string vmExe=System.IO.Path.Combine(dir,"Rectify11Installer_VM_Full.exe");
+    if(File.Exists(vmExe)){
+        try{
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(vmExe){UseShellExecute=true});
+            win.Close();
+        }catch{}
+    }else{
+        MessageBox.Show("Rectify11Installer_VM_Full.exe was not found in:\n"+dir,"Replace Mode");
+    }
+};
+p0Btns.Children.Add(bReplaceMode);
+pages[0].Children.Add(p0Btns);
 pages[1].Children.Add(new TextBlock{Text="Select Patching Mode",FontSize=24,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,8)});
 pages[1].Children.Add(new TextBlock{Text="You can either patch your system, or patch a Windows 11 ISO file for a more complete experience.",FontSize=12.5,Foreground=sub,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,16)});
 var bPatchSys=new Button{Content=OptRow("\uE7F4","Patch your system","Proceed to install Rectify11 on your PC",fg,sub,acc),Margin=new Thickness(0,0,0,10),Template=CardBtnT(cardBg,cardHv,bd)};
