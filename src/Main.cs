@@ -40,7 +40,11 @@ string pageDll=System.IO.Path.Combine(dir,"Rectify11Installer","Rectify11Install
 Brush bg=B(32,32,36),cardBg=B(44,44,49),cardHv=B(56,56,63),fg=Brushes.White,sub=B(140,140,140),bd=B(255,255,255,24),acc=B(96,205,255),aHv=B(140,202,248),aFg=B(15,18,22);
 var app=new Application{ShutdownMode=ShutdownMode.OnLastWindowClose};
 var win=new Window{Title="Rectify11 Installer",WindowStyle=WindowStyle.None,WindowState=WindowState.Maximized,ResizeMode=ResizeMode.NoResize,Background=B(10,13,20),Foreground=fg,FontFamily=File.Exists(@"C:\Recitfy11_RECREATION\Rectify11Installer\Rectify11Installer\segoe_r11.ttf")?new FontFamily("Segoe UI"):new FontFamily("Segoe UI Variable Text, Segoe UI")};
-if(File.Exists(icoApp))win.Icon=new BitmapImage(new Uri(icoApp));
+win.ShowInTaskbar=true;
+try{
+    var ic=System.Drawing.Icon.ExtractAssociatedIcon(System.Reflection.Assembly.GetExecutingAssembly().Location);
+    if(ic!=null)win.Icon=System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(ic.Handle,Int32Rect.Empty,BitmapSizeOptions.FromEmptyOptions());
+}catch{if(File.Exists(icoApp))win.Icon=new BitmapImage(new Uri(icoApp));}
 win.PreviewKeyDown+=(ks,ke)=>{if(ke.Key==System.Windows.Input.Key.Escape)win.Close();};
 var outerHost=new Grid{Background=B(10,13,20)};
 string wpFile=Directory.GetFiles(dir,"img19.png",SearchOption.AllDirectories).FirstOrDefault()??Directory.GetFiles(dir,"img0.png",SearchOption.AllDirectories).FirstOrDefault();if(wpFile!=null){var wbi=new BitmapImage();wbi.BeginInit();wbi.UriSource=new Uri(wpFile,UriKind.Absolute);wbi.CacheOption=BitmapCacheOption.OnLoad;wbi.EndInit();wbi.Freeze();var wpImg=new Image{Source=wbi,Stretch=Stretch.UniformToFill,Margin=new Thickness(-70),Effect=new BlurEffect{Radius=90,KernelType=KernelType.Gaussian}};outerHost.Children.Add(wpImg);outerHost.Children.Add(new Border{Background=B(8,12,20,105)});}
